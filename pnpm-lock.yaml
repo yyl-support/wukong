@@ -26,6 +26,9 @@ importers:
       pino-pretty:
         specifier: ^11.3.0
         version: 11.3.0
+      zod:
+        specifier: ^4.4.3
+        version: 4.4.3
     devDependencies:
       '@biomejs/biome':
         specifier: ^1.9.0
