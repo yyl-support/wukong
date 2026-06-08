@@ -1,0 +1,19 @@
+<div>
+  <h4>Messages</h4>
+  <form hx-post="/ui/messages/send" hx-target="#panel-messages" hx-swap="innerHTML">
+    <select name="to">
+      <option value="">Broadcast</option>
+      <option value="opencode">opencode</option>
+      <option value="claude-code">claude-code</option>
+    </select>
+    <textarea name="content" placeholder="Type a message..." rows="2"></textarea>
+    <button type="submit">Send</button>
+  </form>
+  <hr />
+  {{#each messages}}
+  <div class="message-item {{#if !is_read}}unread{{/if}}">
+    <strong>{{from_agent}}</strong> <small>{{created_at}}</small>
+    <p>{{content}}</p>
+  </div>
+  {{/each}}
+</div>

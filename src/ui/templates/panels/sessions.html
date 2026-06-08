@@ -1,0 +1,10 @@
+<div>
+  <h4>Sessions</h4>
+  <hr />
+  {{#each sessions}}
+  <div class="session-item {{status}}">
+    <strong>{{#if status === "active"}}&#9679;{{else}}&#9675;{{/if}} {{agent}}</strong>
+    <br /><small>{{id}}</small>
+  </div>
+  {{/each}}
+</div>

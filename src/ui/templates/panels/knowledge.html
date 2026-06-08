@@ -1,0 +1,24 @@
+<div>
+  <h4>Knowledge</h4>
+  <form hx-get="/ui/knowledge" hx-trigger="submit" hx-target="#panel-knowledge" hx-swap="innerHTML">
+    <input type="search" name="q" placeholder="Search..." />
+    <select name="format">
+      <option value="">All formats</option>
+      <option value="md">md</option>
+      <option value="doc">doc</option>
+      <option value="picture">picture</option>
+      <option value="other">other</option>
+    </select>
+    <button type="submit">Search</button>
+  </form>
+  <hr />
+  {{#each entries}}
+  <div class="knowledge-card">
+    <strong>{{name}}</strong>
+    <div class="meta">
+      {{saved_at}} | {{format}} | {{#if remote}}&#9729; synced{{else}}&#9729; pending{{/if}}
+    </div>
+    {{#if description}}<p>{{description}}</p>{{/if}}
+  </div>
+  {{/each}}
+</div>
