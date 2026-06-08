@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>wukong</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  <link rel="stylesheet" href="/ui/app.css" />
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <script src="https://unpkg.com/htmx.org@2.0.4/dist/ext/sse.js"></script>
+</head>
+<body hx-ext="sse" sse-connect="/ui/events">
+  <header class="container-fluid">
+    <nav>
+      <ul><li><strong>wukong</strong> <span sse-swap="status" class="status-dot connected"></span></li></ul>
+      <ul>
+        <li><select id="project-selector" hx-get="/ui/switch-project" hx-trigger="change" name="project">
+          <option value="">Loading...</option>
+        </select></li>
+        <li><a href="#" onclick="toggleTheme()">&#9881;</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="container-fluid" id="app">
+    <div class="grid">
+      <div id="panel-sessions" hx-get="/ui/sessions" hx-trigger="load, sse:refresh-sessions" hx-swap="innerHTML">
+        Loading...
+      </div>
+      <div id="panel-knowledge" hx-get="/ui/knowledge" hx-trigger="load, sse:refresh-knowledge" hx-swap="innerHTML" style="grid-column: span 2">
+        Loading...
+      </div>
+      <div id="panel-messages" hx-get="/ui/messages" hx-trigger="load, sse:refresh-messages" hx-swap="innerHTML">
+        Loading...
+      </div>
+    </div>
+  </main>
+  <footer class="container-fluid">
+    <small>wk v0.1.0 | Knowledge: <span sse-swap="stats"></span></small>
+  </footer>
+  <script src="/ui/app.js"></script>
+</body>
+</html>
